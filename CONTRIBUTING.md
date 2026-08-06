@@ -253,7 +253,7 @@ Work is considered Done when:
 Contributors are expected to:
 
 - Write clean, readable code
-- Prefer simplicity above over-engineering
+- Prefer simplicity over unnecessary complexity
 - Avoid unnecessary complexity
 - Follow project architecture
 - Maintain consistent formatting
