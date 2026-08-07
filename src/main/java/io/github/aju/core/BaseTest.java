@@ -1,18 +1,54 @@
 package io.github.aju.core;
 
-/**
- * Base class for all AtlasQE test implementations.
- *
- * <p>
- * Provides the common foundation for future UI, API, database,
- * and integration test execution.
- * </p>
- *
- * <p>
- * Framework lifecycle, initialization, teardown, and shared
- * execution behaviour will be introduced in future milestones.
- * </p>
- */
-public class BaseTest {
+import com.microsoft.playwright.Browser;
+import com.microsoft.playwright.BrowserContext;
+import com.microsoft.playwright.Page;
+import io.github.aju.driver.BrowserManager;
+import io.github.aju.driver.PlaywrightFactory;
 
+/**
+ * Base class for all AtlasQE UI tests.
+ *
+ * Provides the common Playwright resources required
+ * by all UI automation tests.
+ */
+public abstract class BaseTest {
+
+    protected Browser browser;
+
+    protected BrowserContext browserContext;
+
+    protected Page page;
+
+    /**
+     * Initializes the Playwright execution hierarchy.
+     */
+    protected void setUp() {
+
+        browser = BrowserManager.launchBrowser();
+
+        browserContext = BrowserManager.createContext(browser);
+
+        page = BrowserManager.createPage(browserContext);
+    }
+
+    /**
+     * Releases all Playwright resources in the proper order.
+     */
+    protected void tearDown() {
+
+        if (page != null) {
+            page.close();
+        }
+
+        if (browserContext != null) {
+            browserContext.close();
+        }
+
+        if (browser != null) {
+            browser.close();
+        }
+
+        PlaywrightFactory.shutdown();
+    }
 }

@@ -3,19 +3,42 @@ package io.github.aju.driver;
 import com.microsoft.playwright.Playwright;
 
 /**
- * Creates and provides Playwright instances for AtlasQE.
+ * Creates, manages, and provides the Playwright instance for AtlasQE.
  *
- * This factory centralizes Playwright object creation,
+ * This factory centralizes Playwright lifecycle management,
  * ensuring framework components remain independent of
  * Playwright initialization details.
  */
 public final class PlaywrightFactory {
 
+    private static Playwright playwright;
+
     private PlaywrightFactory() {
         // Prevent instantiation
     }
 
-    public static Playwright createPlaywright() {
-        return Playwright.create();
+    /**
+     * Returns the managed Playwright instance.
+     *
+     * @return Active Playwright instance.
+     */
+    public static Playwright getPlaywright() {
+
+        if (playwright == null) {
+            playwright = Playwright.create();
+        }
+
+        return playwright;
+    }
+
+    /**
+     * Releases the managed Playwright instance.
+     */
+    public static void shutdown() {
+
+        if (playwright != null) {
+            playwright.close();
+            playwright = null;
+        }
     }
 }
