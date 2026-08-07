@@ -33,3 +33,7 @@ target/
 # Operating System Files
 .DS_Store
 Thumbs.db
+
+# GitHub Copilot Workspace Instructions
+.github/copilot-instructions.md
+.github/instructions/
