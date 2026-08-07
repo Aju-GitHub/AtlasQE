@@ -51,4 +51,31 @@ public abstract class BaseTest {
 
         PlaywrightFactory.shutdown();
     }
+
+    /**
+     * Returns the active Playwright page.
+     *
+     * @return Active page.
+     */
+    protected Page getPage() {
+        return page;
+    }
+
+    /**
+     * Returns the active browser instance.
+     *
+     * @return Active browser.
+     */
+    protected Browser getBrowser() {
+        return browser;
+    }
+
+    /**
+     * Returns the active browser context.
+     *
+     * @return Active browser context.
+     */
+    protected BrowserContext getBrowserContext() {
+        return browserContext;
+    }
 }
