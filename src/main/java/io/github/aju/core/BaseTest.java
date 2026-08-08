@@ -78,4 +78,19 @@ public abstract class BaseTest {
     protected BrowserContext getBrowserContext() {
         return browserContext;
     }
+
+    /**
+     * Captures a screenshot of the active page.
+     *
+     * @param fileName Name of the screenshot file.
+     */
+    protected void takeScreenshot(String fileName) {
+
+        page.screenshot(
+                new Page.ScreenshotOptions()
+                        .setPath(
+                                java.nio.file.Paths.get(
+                                        "target/screenshots/" + fileName + ".png"))
+                        .setFullPage(true));
+    }
 }

@@ -44,5 +44,7 @@ public final class LoginTest extends BaseTest {
         AccountPage accountPage = new AccountPage(getPage());
 
         accountPage.assertLoggedIn();
+
+        takeScreenshot("login-success");
     }
 }
