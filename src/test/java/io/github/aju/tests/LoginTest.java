@@ -8,8 +8,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import io.github.aju.pages.HomePage;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import io.github.aju.pages.AccountPage;
 
 public final class LoginTest extends BaseTest {
@@ -45,8 +43,6 @@ public final class LoginTest extends BaseTest {
 
         AccountPage accountPage = new AccountPage(getPage());
 
-        assertTrue(
-                accountPage.isLoggedIn(),
-                "User should be logged in successfully.");
+        accountPage.assertLoggedIn();
     }
 }

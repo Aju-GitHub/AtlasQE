@@ -3,6 +3,7 @@ package io.github.aju.pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public final class AccountPage extends BasePage {
 
@@ -30,10 +31,10 @@ public final class AccountPage extends BasePage {
      *
      * @return true if the Logout menu item is visible.
      */
-    public boolean isLoggedIn() {
+    public void assertLoggedIn() {
 
         accountMenuButton.click();
 
-        return logoutMenuItem.isVisible();
+        assertThat(logoutMenuItem).isVisible();
     }
 }
