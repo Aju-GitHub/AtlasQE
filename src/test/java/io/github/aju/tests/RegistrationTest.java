@@ -60,5 +60,7 @@ public final class RegistrationTest extends BaseTest {
         registrationPage.completeRegistration();
 
         registrationPage.assertRegistrationSuccessful();
+
+        takeScreenshot("registration-success");
     }
 }
