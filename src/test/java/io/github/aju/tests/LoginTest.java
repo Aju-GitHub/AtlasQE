@@ -45,6 +45,9 @@ public final class LoginTest extends BaseTest {
 
         accountPage.assertLoggedIn();
 
+        accountPage.assertLoggedInUser(
+                ConfigLoader.get("username"));
+
         takeScreenshot("login-success");
     }
 }

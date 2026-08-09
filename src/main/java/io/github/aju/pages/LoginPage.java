@@ -3,6 +3,7 @@ package io.github.aju.pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 public final class LoginPage extends BasePage {
 
@@ -11,6 +12,7 @@ public final class LoginPage extends BasePage {
     private final Locator emailTextBox;
     private final Locator passwordTextBox;
     private final Locator loginButton;
+    private final Locator invalidCredentialsMessage;
 
     public LoginPage(Page page) {
 
@@ -39,6 +41,11 @@ public final class LoginPage extends BasePage {
                 AriaRole.BUTTON,
                 new Page.GetByRoleOptions()
                         .setName("Login")
+                        .setExact(true));
+
+        invalidCredentialsMessage = page.getByText(
+                "Invalid email or password.",
+                new Page.GetByTextOptions()
                         .setExact(true));
 
     }
@@ -87,6 +94,13 @@ public final class LoginPage extends BasePage {
         enterEmail(email);
         enterPassword(password);
         clickLogin();
+    }
+
+    /**
+     * Verifies that invalid credentials were rejected.
+     */
+    public void assertInvalidCredentialsMessage() {
+        assertThat(invalidCredentialsMessage).isVisible();
     }
 
 }
